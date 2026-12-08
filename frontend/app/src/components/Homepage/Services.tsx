@@ -49,7 +49,7 @@ const services = [
     number: "03",
     icon: ShoppingCart,
     title: "E-Commerce Solutions",
-    href: "/solutions/ecommerce-solution",
+    href: "/services/ecommerce-solution",
     description:
       "Complete e-commerce solutions with secure payments, product management and conversion-focused experiences.",
     points: [
@@ -91,7 +91,7 @@ const services = [
     number: "06",
     icon: Database,
     title: "Backend & API",
-    href: "/services/backend-api",
+    href: "/services/custom-software-development",
     description:
       "Robust backend systems and APIs that keep your applications secure, connected and ready to scale.",
     points: [

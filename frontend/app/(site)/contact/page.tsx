@@ -4,14 +4,14 @@ import PageHero from "@/app/src/components/ui/PageHero";
 import ContactForm from "@/app/src/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Your Company",
+  title: "Contact Us",
   description: "Get in touch with our team to discuss your next project.",
 };
 
 const info = [
-  { icon: Phone, label: "Call Us", value: "+91 00000 00000" },
-  { icon: Mail, label: "Email Us", value: "info@yourcompany.com" },
-  { icon: MapPin, label: "Visit Us", value: "Sector 2, Noida, Uttar Pradesh, India" },
+  { icon: Phone, label: "Call Us", value: "+91 8418818469" },
+  { icon: Mail, label: "Email Us", value: "fusemarket.fm@gmail.com" },
+  { icon: MapPin, label: "Visit Us", value: "Ruchi Khand 2, Near Priyamm Plaza, Lucknow, Uttar Pradesh, India" },
   { icon: Clock, label: "Working Hours", value: "Mon - Sat, 9:00 AM - 7:00 PM" },
 ];
 
