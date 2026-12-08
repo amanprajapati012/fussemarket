@@ -31,30 +31,34 @@ const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
-  { name: "Our Clients", href: "/clients" },
+  { name: "Industries", href: "/industries" },
+  { name: "Clients & Portfolio", href: "/clients" },
+  { name: "Blog", href: "/blog" },
+  { name: "Case Studies", href: "/case-study" },
+  { name: "Careers", href: "/careers" },
   { name: "Contact", href: "/contact" },
 ];
 
 const services = [
   {
     name: "Web Development",
-    href: "/services/web-development",
+    href: "/services/Web-Development",
   },
   {
     name: "App Development",
-    href: "/services/app-development",
+    href: "/services/App-Development",
   },
   {
     name: "UI/UX Design",
-    href: "/services/ui-ux-design",
+    href: "/services/ui-ux",
   },
   {
     name: "Digital Marketing",
-    href: "/services/digital-marketing",
+    href: "/services/marketing/digital-marketing",
   },
   {
     name: "Software Solutions",
-    href: "/services/software-solutions",
+    href: "/services/software-product-development",
   },
 ];
 
@@ -368,7 +372,7 @@ export default function Footer() {
 
               {/* Phone */}
               <a
-                href="tel:+91 8418818469"
+                href="tel:+918418818469"
                 className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-white/[0.07]"
               >
                 <div
@@ -493,6 +497,13 @@ export default function Footer() {
                 className="text-xs text-white/35 transition-colors hover:text-white"
               >
                 Terms & Conditions
+              </Link>
+
+              <Link
+                href="/cancellation-and-refund-policy"
+                className="text-xs text-white/35 transition-colors hover:text-white"
+              >
+                Refund Policy
               </Link>
 
               <Link

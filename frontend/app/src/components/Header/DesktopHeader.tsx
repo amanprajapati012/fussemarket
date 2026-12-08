@@ -1,164 +1,115 @@
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 
 import MegaMenu from "./MegaMenu";
-import {
-  navigation,
-  standaloneNavigation,
-  type NavigationItem,
-} from "./navigation";
+import { navigation, standaloneNavigation } from "./navigation";
 
 type DesktopHeaderProps = {
   onNavigate?: () => void;
 };
 
-export default function DesktopHeader({
-  onNavigate,
-}: DesktopHeaderProps) {
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+const CLOSE_DELAY = 150; // ms - hover intent
 
-  const activeNavigationItem =
-    navigation.find(
-      (item) => item.label === activeMenu
-    ) ?? null;
+export default function DesktopHeader({ onNavigate }: DesktopHeaderProps) {
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+
+  const clearTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
 
   const openMenu = (label: string) => {
+    clearTimer();
     setActiveMenu(label);
   };
 
-  const closeMenu = () => {
+  const scheduleClose = () => {
+    clearTimer();
+    closeTimer.current = setTimeout(() => setActiveMenu(null), CLOSE_DELAY);
+  };
+
+  const closeNow = () => {
+    clearTimer();
     setActiveMenu(null);
   };
 
-  const handleNavigationClick = (
-    item: NavigationItem
-  ) => {
-    if (item.groups?.length) {
-      setActiveMenu((current) =>
-        current === item.label ? null : item.label
-      );
+  // route change hone par menu band
+  useEffect(() => {
+    closeNow();
+  }, [pathname]);
 
-      return;
-    }
-
-    onNavigate?.();
-  };
+  useEffect(() => clearTimer, []);
 
   const handleLinkClick = () => {
-    setActiveMenu(null);
+    closeNow();
     onNavigate?.();
   };
 
+  const baseItem =
+    "flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[14px] font-medium transition-colors duration-200";
+
   return (
-    <div
-      className="
-        relative
-        hidden
-        lg:block
-      "
-      onMouseLeave={closeMenu}
-    >
+    <div className="relative hidden lg:block" onMouseLeave={scheduleClose}>
       <nav
         aria-label="Main navigation"
-        className="
-          flex
-          items-center
-          justify-center
-          gap-0.5
-        "
+        className="flex items-center justify-center gap-0.5"
       >
-        {/* MAIN NAVIGATION */}
-
         {navigation.map((item) => {
-          const isActive =
-            activeMenu === item.label;
-
-          const hasMegaMenu =
-            Boolean(item.groups?.length);
+          const hasMenu = Boolean(item.groups?.length);
+          const isActive = activeMenu === item.label;
 
           return (
             <div
               key={item.label}
               className="relative"
-              onMouseEnter={() => {
-                if (hasMegaMenu) {
-                  openMenu(item.label);
-                }
-              }}
+              onMouseEnter={() =>
+                hasMenu ? openMenu(item.label) : scheduleClose()
+              }
             >
-              {hasMegaMenu ? (
-                <button
-                  type="button"
-                  aria-expanded={isActive}
-                  aria-haspopup="true"
-                  onClick={() =>
-                    handleNavigationClick(item)
-                  }
-                  className={`
-                    group
-                    flex
-                    items-center
-                    gap-1.5
-                    rounded-full
-                    px-3
-                    py-2.5
-                    text-[13px]
-                    font-medium
-                    transition-all
-                    duration-200
-                    ${
+              {hasMenu ? (
+                <>
+                  <Link
+                    href={item.href}
+                    aria-expanded={isActive}
+                    aria-haspopup="true"
+                    onClick={handleLinkClick}
+                    onFocus={() => openMenu(item.label)}
+                    className={`group ${baseItem} ${
                       isActive
-                        ? `
-                          bg-[var(--surface-pink)]
-                          text-[var(--brand-pink)]
-                        `
-                        : `
-                          text-[var(--text-primary)]
-                          hover:bg-[var(--surface-pink)]
-                          hover:text-[var(--brand-pink)]
-                        `
-                    }
-                  `}
-                >
-                  <span>{item.label}</span>
+                        ? "bg-[var(--surface-pink)] text-[var(--brand-pink)]"
+                        : "text-[var(--text-primary)] hover:text-[var(--brand-pink)]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      size={14}
+                      strokeWidth={2}
+                      className={`transition-transform duration-200 ${
+                        isActive ? "rotate-180" : ""
+                      }`}
+                    />
+                  </Link>
 
-                  <ChevronDown
-                    size={14}
-                    strokeWidth={1.8}
-                    className={`
-                      transition-transform
-                      duration-200
-                      ${
-                        isActive
-                          ? "rotate-180"
-                          : "group-hover:translate-y-0.5"
-                      }
-                    `}
+                  <MegaMenu
+                    item={item}
+                    isOpen={isActive}
+                    onClose={closeNow}
+                    onMouseEnter={() => openMenu(item.label)}
                   />
-                </button>
+                </>
               ) : (
                 <Link
                   href={item.href}
                   onClick={handleLinkClick}
-                  className="
-                    flex
-                    items-center
-                    gap-1.5
-                    rounded-full
-                    px-3
-                    py-2.5
-                    text-[13px]
-                    font-medium
-                    text-[var(--text-primary)]
-                    transition-all
-                    duration-200
-                    hover:bg-[var(--surface-pink)]
-                    hover:text-[var(--brand-pink)]
-                  "
+                  className={`${baseItem} text-[var(--text-primary)] hover:bg-[var(--surface-pink)] hover:text-[var(--brand-pink)]`}
                 >
                   {item.label}
                 </Link>
@@ -167,38 +118,18 @@ export default function DesktopHeader({
           );
         })}
 
-        {/* STANDALONE LINKS */}
-
         {standaloneNavigation.map((item) => (
           <Link
             key={item.label}
             href={item.href}
             onClick={handleLinkClick}
-            className="
-              rounded-full
-              px-3
-              py-2.5
-              text-[13px]
-              font-medium
-              text-[var(--text-primary)]
-              transition-all
-              duration-200
-              hover:bg-[var(--surface-pink)]
-              hover:text-[var(--brand-pink)]
-            "
+            onMouseEnter={scheduleClose}
+            className={`${baseItem} text-[var(--text-primary)] hover:bg-[var(--surface-pink)] hover:text-[var(--brand-pink)]`}
           >
             {item.label}
           </Link>
         ))}
       </nav>
-
-      {/* COMPACT FLYOUT */}
-
-      <MegaMenu
-        item={activeNavigationItem}
-        isOpen={Boolean(activeNavigationItem)}
-        onClose={closeMenu}
-      />
     </div>
   );
 }

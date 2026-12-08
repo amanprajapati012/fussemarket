@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import SimplePage from "@/app/src/components/ui/SimplePage";
 
-export const metadata: Metadata = { title: "Terms & Conditions | Your Company" };
+import LegalPage from "@/app/src/components/legal/LegalPage";
+import { terms } from "@/app/src/data/legal";
 
-export default function TermsPage() {
-  return (
-    <SimplePage
-      eyebrow="Legal"
-      title="Terms & Conditions"
-      description="Replace this placeholder with your actual terms and conditions."
-    />
-  );
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: terms.description,
+};
+
+export default function Page() {
+  return <LegalPage doc={terms} current="/terms" />;
 }

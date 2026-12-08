@@ -7,7 +7,7 @@ import { getServices } from "@/app/src/lib/api";
 import { defaultServices } from "@/app/src/data/services";
 
 export const metadata: Metadata = {
-  title: "Services | Your Company",
+  title: "Services",
   description: "Explore our full range of software, cloud, marketing and support services.",
 };
 

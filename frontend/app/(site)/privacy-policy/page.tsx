@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import SimplePage from "@/app/src/components/ui/SimplePage";
 
-export const metadata: Metadata = { title: "Privacy Policy | Your Company" };
+import LegalPage from "@/app/src/components/legal/LegalPage";
+import { privacyPolicy } from "@/app/src/data/legal";
 
-export default function PrivacyPolicyPage() {
-  return (
-    <SimplePage
-      eyebrow="Legal"
-      title="Privacy Policy"
-      description="Replace this placeholder with your actual privacy policy content."
-    />
-  );
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: privacyPolicy.description,
+};
+
+export default function Page() {
+  return <LegalPage doc={privacyPolicy} current="/privacy-policy" />;
 }

@@ -18,7 +18,7 @@ const cards = [
     icon: FileText,
     title: "View Case Studies",
     desc: "Dive into real examples that show our process, approach, and results.",
-    href: "/about#testimonials",
+    href: "/case-study",
   },
 ];
 

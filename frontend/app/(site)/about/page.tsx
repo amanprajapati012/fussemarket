@@ -7,7 +7,7 @@ import CTA from "@/app/src/components/Homepage/CTA";
 import PageHero from "@/app/src/components/ui/PageHero";
 
 export const metadata: Metadata = {
-  title: "About Us | Your Company",
+  title: "About Us",
   description: "Learn about our story, our team, and the values that drive us.",
 };
 

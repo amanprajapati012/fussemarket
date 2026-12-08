@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +24,7 @@ const sectors = [
   {
     number: "01",
     title: "Real Estate",
+    href: "/industries/real-estate",
     description:
       "Digital platforms and intelligent technology solutions that help real estate businesses simplify operations and create stronger customer experiences.",
     points: ["Property Platforms", "Lead Management", "Digital Experiences"],
@@ -32,6 +34,7 @@ const sectors = [
   {
     number: "02",
     title: "Legal",
+    href: "/industries/legal",
     description:
       "Modern digital experiences and connected systems that help legal businesses streamline workflows and build stronger client relationships.",
     points: ["Legal Platforms", "Client Portals", "Workflow Solutions"],
@@ -41,6 +44,7 @@ const sectors = [
   {
     number: "03",
     title: "Consulting",
+    href: "/industries/consulting",
     description:
       "Scalable technology solutions that help consulting firms communicate expertise, automate operations and deliver better client experiences.",
     points: ["Business Platforms", "Automation", "Client Solutions"],
@@ -50,6 +54,7 @@ const sectors = [
   {
     number: "04",
     title: "Logistics & Transportation",
+    href: "/industries/logistics",
     description:
       "Connected digital systems for logistics businesses to improve visibility, manage operations and create efficient customer journeys.",
     points: ["Tracking Systems", "Fleet Solutions", "Automation"],
@@ -59,6 +64,7 @@ const sectors = [
   {
     number: "05",
     title: "Media & Entertainment",
+    href: "/industries/media-entertainment",
     description:
       "Creative digital experiences and scalable technology built for modern media, entertainment and content-driven businesses.",
     points: ["Content Platforms", "Digital Experiences", "Audience Solutions"],
@@ -68,6 +74,7 @@ const sectors = [
   {
     number: "06",
     title: "Healthcare",
+    href: "/industries/healthcare",
     description:
       "Secure and user-focused digital solutions that help healthcare organizations improve accessibility, communication and operational efficiency.",
     points: ["Healthcare Platforms", "Patient Solutions", "Digital Systems"],
@@ -77,6 +84,7 @@ const sectors = [
   {
     number: "07",
     title: "Education",
+    href: "/industries/education",
     description:
       "Engaging digital platforms that connect students, educators and institutions through modern learning experiences.",
     points: ["Learning Platforms", "Student Portals", "Education Apps"],
@@ -86,6 +94,7 @@ const sectors = [
   {
     number: "08",
     title: "Banking & Fintech",
+    href: "/industries/banking-finance",
     description:
       "Secure and scalable financial technology solutions designed around trust, performance and seamless digital experiences.",
     points: ["Fintech Platforms", "Payment Solutions", "Financial Apps"],
@@ -95,6 +104,7 @@ const sectors = [
   {
     number: "09",
     title: "Retail & E-Commerce",
+    href: "/industries/e-commerce-solution",
     description:
       "Conversion-focused commerce experiences that help brands sell smarter across web, mobile and connected digital channels.",
     points: ["E-Commerce", "Retail Platforms", "Customer Experience"],
@@ -104,6 +114,7 @@ const sectors = [
   {
     number: "10",
     title: "Travel & Hospitality",
+    href: "/industries/travel-tourism",
     description:
       "Digital experiences that make discovery, booking and customer engagement smoother for modern travel and hospitality brands.",
     points: ["Booking Platforms", "Travel Apps", "Guest Experience"],
@@ -113,15 +124,17 @@ const sectors = [
   {
     number: "11",
     title: "Manufacturing",
+    href: "/industries/manufacturing",
     description:
       "Technology solutions that connect processes, improve visibility and help manufacturing businesses operate more efficiently.",
     points: ["Business Systems", "Process Automation", "Digital Platforms"],
     icon: Factory,
-    image: "/sector/manufacturing.jpg",
+    image: "/sector/Manufacturing.jpg",
   },
   {
     number: "12",
     title: "IT & SaaS",
+    href: "/industries/it-saas",
     description:
       "High-performance digital products and platforms built for technology companies that need to scale products and operations.",
     points: ["SaaS Platforms", "Web Applications", "API Systems"],
@@ -135,20 +148,22 @@ type Sector = (typeof sectors)[number];
 function SectorCard({
   sector,
   active,
-  onClick,
+  onHover,
 }: {
   sector: Sector;
   active: boolean;
-  onClick: () => void;
+  onHover: () => void;
 }) {
   const Icon = sector.icon;
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <Link
+      href={sector.href}
+      onMouseEnter={onHover}
+      onFocus={onHover}
+      aria-label={`Explore ${sector.title} solutions`}
       className={`
-        group relative h-[410px] w-full shrink-0 overflow-hidden
+        group relative block h-[410px] w-full shrink-0 overflow-hidden
         rounded-[28px] border text-left
         transition-all duration-700
         ease-[cubic-bezier(.22,1,.36,1)]
@@ -299,7 +314,7 @@ function SectorCard({
           ${active ? "w-full" : "w-0 group-hover:w-full"}
         `}
       />
-    </button>
+    </Link>
   );
 }
 
@@ -421,6 +436,14 @@ export default function Sectors() {
                 we create digital experiences around the unique needs
                 of every industry we serve.
               </p>
+
+              <Link
+                href="/industries"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-blue)] transition-all duration-300 hover:gap-3 hover:text-[var(--brand-pink)]"
+              >
+                View all industries
+                <ArrowUpRight size={16} />
+              </Link>
             </div>
           </div>
         </div>
@@ -452,7 +475,7 @@ export default function Sectors() {
               <SectorCard
                 sector={sector}
                 active={activeIndex === index}
-                onClick={() => goTo(index)}
+                onHover={() => setActiveIndex(index)}
               />
             </div>
           ))}
@@ -567,8 +590,8 @@ export default function Sectors() {
             </span>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="
               group inline-flex items-center gap-2
               text-sm font-semibold
@@ -588,7 +611,7 @@ export default function Sectors() {
                 group-hover:translate-x-0.5
               "
             />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
